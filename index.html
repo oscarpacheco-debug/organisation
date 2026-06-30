@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organisation and Internal Comms - papernest</title>
+<style>
+:root {
+  --pp: #5A52FF; --pp-l: #ECEAFF; --pp-d: #3D36CC;
+  --gr: #0FC4B2; --gr-l: #E7F9F7;
+  --ye: #FFB81D; --ye-l: #FFF7E8;
+  --pk: #FD6C93; --pk-l: #FFF0F4;
+  --bl: #4C89FF; --bl-l: #DBE7FF;
+  --n1: #F7F7F9; --n2: #EEEFF2; --n4: #B0B3C0; --n6: #63697F; --n9: #111827;
+  --wh: #FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',-apple-system,sans-serif;background:var(--n1);color:var(--n9);font-size:14px;line-height:1.6}
+
+.hdr{background:var(--pp);padding:28px 28px 24px;display:flex;align-items:center;gap:14px}
+.hdr-logo{width:40px;height:40px;flex-shrink:0}
+.hdr-text{color:#fff}
+.hdr-title{font-size:20px;font-weight:800;letter-spacing:-.3px}
+.hdr-sub{font-size:13px;color:rgba(255,255,255,.65);margin-top:2px}
+
+.main{max-width:760px;margin:0 auto;padding:32px 24px 80px}
+
+.part-hdr{display:flex;align-items:center;gap:12px;margin:38px 0 18px}
+.part-hdr:first-child{margin-top:0}
+.part-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.part-icon.internal{background:var(--pp-l)}
+.part-icon.external{background:var(--gr-l)}
+.part-title{font-size:19px;font-weight:800;color:var(--n9)}
+.part-sub{font-size:12.5px;color:var(--n6);margin-top:1px}
+
+.block{background:var(--wh);border-radius:14px;padding:20px 22px;margin-bottom:14px;border:1px solid var(--n2)}
+.block-title{font-size:14px;font-weight:700;color:var(--n9);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+
+.rule{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--n1)}
+.rule:last-child{border-bottom:none}
+.rule-icon{font-size:14px;flex-shrink:0;margin-top:1px;width:18px}
+.rule-text{font-size:13.5px;color:var(--n9)}
+.rule-text b{display:block;margin-bottom:1px}
+.rule-text span{color:var(--n6);font-size:12.5px}
+
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;align-items:flex-start;gap:12px}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--pp);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-text{font-size:13.5px;color:var(--n9)}
+.step-text span{color:var(--n6);display:block;font-size:12.5px;margin-top:1px}
+
+.callout{background:var(--pp-l);border-radius:10px;padding:14px 16px;margin-top:14px}
+.callout-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--pp);margin-bottom:6px}
+.callout-text{font-size:13.5px;color:var(--n9);font-weight:600;line-height:1.5}
+
+.audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.audience-card{background:var(--wh);border-radius:14px;padding:18px 20px;border:1px solid var(--n2)}
+.audience-tag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;border-radius:6px;padding:3px 9px;margin-bottom:10px}
+.tag-blog{background:var(--bl-l);color:#1D5FCC}
+.tag-press{background:var(--pk-l);color:#9D174D}
+.audience-title{font-size:14px;font-weight:700;color:var(--n9);margin-bottom:10px}
+
+.tip-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;font-size:13px;color:var(--n6)}
+.tip-row:last-child{margin-bottom:0}
+.tip-row b{color:var(--n9);font-weight:600}
+
+.shared-box{background:var(--n1);border-radius:12px;padding:16px 18px;margin-top:16px}
+.shared-title{font-size:12px;font-weight:700;color:var(--n6);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px}
+
+.bad-good{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.bg-card{border-radius:10px;padding:14px 16px}
+.bg-bad{background:#FEF2F2}
+.bg-good{background:var(--gr-l)}
+.bg-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
+.bg-bad .bg-label{color:#991B1B}
+.bg-good .bg-label{color:#0a6b64}
+.bg-text{font-size:13px;color:var(--n9);line-height:1.5}
+
+.link-card{display:flex;align-items:center;gap:10px;background:var(--n1);border-radius:10px;padding:12px 16px;margin-top:14px;text-decoration:none;transition:background .12s}
+.link-card:hover{background:var(--n2)}
+.link-icon{font-size:16px}
+.link-text{font-size:13px;color:var(--pp);font-weight:600}
+
+@media(max-width:640px){
+  .audience-grid,.bad-good{grid-template-columns:1fr}
+  .main{padding:24px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <svg class="hdr-logo" viewBox="0 0 302 302" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="302" height="302" rx="151" fill="white" opacity="0.15"/>
+    <path d="M161.506 57.0209C128.584 57.0209 101.472 82.6075 99.2588 115.524C99.2588 116.216 99.2588 117.046 99.2588 117.737V231.84C99.2588 239.17 105.069 244.979 112.4 244.979C119.731 244.979 125.541 239.17 125.541 231.84V119.95C125.541 99.4809 142.417 83.299 162.198 83.299C181.978 83.299 198.854 100.172 198.854 119.95C198.854 139.728 181.978 156.463 162.198 156.463C154.866 156.463 149.056 162.272 149.056 169.602C149.056 176.932 154.866 182.741 162.198 182.741C195.811 182.741 225.136 154.25 225.136 119.812C225.136 85.3736 195.119 57.0209 161.506 57.0209Z" fill="white"/>
+  </svg>
+  <div class="hdr-text">
+    <div class="hdr-title">Organisation and internal comms</div>
+    <div class="hdr-sub">How we talk to each other, and how we talk to the outside world</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="part-hdr">
+    <div class="part-icon internal">&#128172;</div>
+    <div>
+      <div class="part-title">Internal communication</div>
+      <div class="part-sub">How the team talks to itself - Slack, questions, mistakes</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Using Slack well</div>
+    <div class="rule">
+      <div class="rule-icon">&#9989;</div>
+      <div class="rule-text"><b>Be clear and concise</b><span>Lead with the point, then add context if needed. Use threads to keep channels readable.</span></div>
+    </div>
+    <div class="rule">
+      <div class="rule-icon">&#128039;</div>
+      <div class="rule-text"><b>Emojis = context, not noise</b><span>Use them to flag urgency or category at a glance, not to decorate every sentence.</span></div>
+    </div>
+    <div class="rule">
+      <div class="rule-icon">&#128172;</div>
+      <div class="rule-text"><b>The "would someone else understand this" test</b><span>Before sending, ask if a teammate with no extra context could follow your message.</span></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Before asking a question</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">Search Notion <span>Most process questions are already documented somewhere.</span></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">Try ChatGPT or Google <span>Faster than waiting for a reply, and you'll often learn more by working it out.</span></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">Still stuck? Ask, but show your work <span>Explain what you've already tried and where exactly it broke down.</span></div>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="callout-label">Why this order matters</div>
+      <div class="callout-text">"I searched Notion and tried X, but Y still doesn't work" gets a faster, better answer than "how do I do X?" - and it shows you're building the habit of figuring things out first.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Growth mindset</div>
+    <div class="rule">
+      <div class="rule-icon">&#128218;</div>
+      <div class="rule-text"><b>Learn from each project</b><span>Every campaign, good or bad, has at least one lesson worth keeping.</span></div>
+    </div>
+    <div class="rule">
+      <div class="rule-icon">&#129309;</div>
+      <div class="rule-text"><b>Share mistakes and lessons</b><span>A mistake shared once saves the next person from repeating it.</span></div>
+    </div>
+    <div class="rule">
+      <div class="rule-icon">&#128200;</div>
+      <div class="rule-text"><b>Small improvements beat chasing perfection</b><span>A slightly better outreach email sent today beats a perfect one sent next week.</span></div>
+    </div>
+  </div>
+
+  <div class="part-hdr">
+    <div class="part-icon external">&#127760;</div>
+    <div>
+      <div class="part-title">External communication</div>
+      <div class="part-sub">How we talk to the people outside papernest - collaborators and journalists</div>
+    </div>
+  </div>
+
+  <div class="audience-grid">
+    <div class="audience-card">
+      <span class="audience-tag tag-blog">Collaborators</span>
+      <div class="audience-title">Bloggers and webmasters</div>
+      <div class="tip-row"><span>&#9993;&#65039;</span><span><b>Friendly, human tone.</b> Write like a person, not a template.</span></div>
+      <div class="tip-row"><span>&#129504;</span><span><b>Always personalize.</b> Mention their work or their audience specifically.</span></div>
+      <div class="tip-row"><span>&#127873;</span><span><b>Offer value.</b> Useful content, visibility, or a real collaboration - not just a request.</span></div>
+      <div class="tip-row"><span>&#10060;</span><span><b>Never send generic or unreviewed AI text.</b> If it reads like a template, it gets ignored.</span></div>
+    </div>
+    <div class="audience-card">
+      <span class="audience-tag tag-press">Journalists</span>
+      <div class="audience-title">Press and media contacts</div>
+      <div class="tip-row"><span>&#127919;</span><span><b>Get to the point.</b> Why does this matter for their story, specifically?</span></div>
+      <div class="tip-row"><span>&#9201;&#65039;</span><span><b>Keep it short and structured.</b> They decide whether to read on within seconds.</span></div>
+      <div class="tip-row"><span>&#128196;</span><span><b>Provide real value.</b> Data, an expert quote, or a useful resource - not just a link to follow.</span></div>
+    </div>
+  </div>
+
+  <div class="bad-good">
+    <div class="bg-card bg-bad">
+      <div class="bg-label">Generic</div>
+      <div class="bg-text">"Hi, I saw your site and think we could collaborate. Let me know if you're interested in our content."</div>
+    </div>
+    <div class="bg-card bg-good">
+      <div class="bg-label">Personalized</div>
+      <div class="bg-text">"Hi Marc, your piece on heating costs last month was sharp - we just finished a study with comparable Spanish data your readers might find useful."</div>
+    </div>
+  </div>
+
+  <div class="shared-box">
+    <div class="shared-title">Key tips for both audiences</div>
+    <div class="tip-row"><span>&#9999;&#65039;</span><span><b>Double-check grammar and tone</b> before sending. A typo in the first line undermines everything after it.</span></div>
+    <div class="tip-row"><span>&#128257;</span><span><b>Follow up politely.</b> One short, courteous nudge - never a guilt trip.</span></div>
+    <div class="tip-row"><span>&#127793;</span><span><b>Think long-term.</b> A real relationship is worth more than one one-off backlink.</span></div>
+  </div>
+
+  <a class="link-card" href="https://app.notion.com/p/Example-for-PR-Report-3041fb6f60ef80dbb101d842960a6a07?pvs=21" target="_blank">
+    <span class="link-icon">&#128196;</span>
+    <span class="link-text">Example PR report (Notion) &#8599;</span>
+  </a>
+
+</div>
+
+</body>
+</html>
